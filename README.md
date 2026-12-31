@@ -1,10 +1,10 @@
-# 🚀 Enterprise Microservices Template
+**Enterprise Microservices Template**
 
 Laboratorio de una aplicación web en tres capas con Docker Compose.
 
 usuario -> Nginx (puerto 8080) -> backend Flask + Gunicorn (8000) -> PostgreSQL
 
-Qué incluye
+**Qué incluye**
 
 * Nginx: único servicio con un puerto publicado. Sirve la página estática y reenvía /api/ al backend. Sistema de archivos en solo lectura, con tmpfs para lo temporal.
 
@@ -16,7 +16,8 @@ Qué incluye
 
 * Secretos: se leen de un archivo .env que no se sube al repositorio.
 
-Cómo levantarlo
+**Cómo levantarlo**
+
   1. Clonar el repositorio:
 
      <img width="643" height="67" alt="image" src="https://github.com/user-attachments/assets/753135d8-412a-4551-b7d4-603161773c54" />
@@ -42,7 +43,7 @@ Cómo levantarlo
 
 
 
-CI/CD
+**CI/CD**
 
 Con cada push a main, GitHub Actions construye la imagen del backend y la publica en Docker Hub con las etiquetas latest y el identificador del commit.
 
