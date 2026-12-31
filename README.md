@@ -1,16 +1,15 @@
 # 🚀 Enterprise Microservices Template
 
-Plantilla de infraestructura profesional para aplicaciones web, implementando una arquitectura de microservicios segura, escalable y optimizada.
+Laboratorio de una aplicación web en tres capas con Docker Compose.
 
-## 🏗️ Arquitectura
+usuario -> Nginx (puerto 8080) -> backend Flask + Gunicorn (8000) -> PostgreSQL
 
-Este proyecto simula un entorno de producción real utilizando:
-
-* **Nginx (Reverse Proxy):** Punto de entrada único, manejo de estáticos y enrutamiento.
-* **Python (Flask + Gunicorn):** API Backend servida por un servidor WSGI de producción.
-* **PostgreSQL:** Base de datos relacional aislada en red privada.
-* **Docker Compose:** Orquestación de servicios y redes.
-* **GitHub Actions:** Pipeline de CI/CD automatizado para construcción y publicación de imágenes.
+Qué incluye
+Nginx: único servicio con un puerto publicado. Sirve la página estática y reenvía /api/ al backend. Sistema de archivos en solo lectura, con tmpfs para lo temporal.
+Backend (Python, Flask, Gunicorn): /api/status consulta la versión de PostgreSQL. Imagen multi-stage, se ejecuta con un usuario sin privilegios y tiene límites de CPU y memoria.
+PostgreSQL 15: en la red interna, con volumen para conservar los datos.
+Chequeos de salud: en el backend (/health) y en la base (pg_isready). El backend espera a que la base esté sana antes de arrancar.
+Secretos: se leen de un archivo .env que no se sube al repositorio.
 
 ## ⚡ Características Técnicas
 
@@ -20,17 +19,36 @@ Este proyecto simula un entorno de producción real utilizando:
 * ✅ **Redes Seguras:** Segregación de tráfico público vs. privado.
 
 ## 🛠️ Cómo desplegar (Local)
+  1. Clonar el repositorio:
 
-1. **Clonar el repositorio:**
-   ```bash
-   git clone [https://github.com/Doxjork86/enterprise-microservices-template.git](https://github.com/Doxjork86/enterprise-microservices-template.git)
-   cd enterprise-microservices-template
+     <img width="643" height="67" alt="image" src="https://github.com/user-attachments/assets/753135d8-412a-4551-b7d4-603161773c54" />
+
+     
+  3. Crear el archivo .env con tus propios valores:
+
+     <img width="610" height="123" alt="image" src="https://github.com/user-attachments/assets/4974b5ac-285f-4d6f-8a56-9a03ab0ec5a0" />
+
+  4. Construir y levantar:
+
+     <img width="584" height="61" alt="image" src="https://github.com/user-attachments/assets/26576c94-d7e5-41fa-ad62-f3f6e1f7680a" />
+
+  5. Probar:
+
+     <img width="606" height="38" alt="image" src="https://github.com/user-attachments/assets/d3f8e1b5-81bb-45ec-b84a-506d6baddea9" />
+
+
+      **Debe devolver "status": "OK" y la versión de PostgreSQL.**
+  7. Apagar (con -v también se borran los datos):
+
+     <img width="604" height="34" alt="image" src="https://github.com/user-attachments/assets/010d8097-cc27-4e5b-bf7d-386b584f368f" />
+
+
+
+
 
 ## 🤖 CI/CD Automatizado
 
-Cada vez que subo código a la rama `main`, GitHub Actions automáticamente:
-1. Construye la imagen optimizada del backend.
-2. La sube a Docker Hub en: `doxjork86/enterprise-backend`.
+Con cada push a main, GitHub Actions construye la imagen del backend y la publica en Docker Hub con las etiquetas latest y el identificador del commit.
 
 ---
 *Proyecto realizado como parte del Portfolio de Ingeniería DevOps de Aliexer.R.Rosabal.*
