@@ -11,14 +11,7 @@ PostgreSQL 15: en la red interna, con volumen para conservar los datos.
 Chequeos de salud: en el backend (/health) y en la base (pg_isready). El backend espera a que la base esté sana antes de arrancar.
 Secretos: se leen de un archivo .env que no se sube al repositorio.
 
-## ⚡ Características Técnicas
-
-* ✅ **Multi-Stage Builds:** Imágenes de Docker optimizadas (Reducción de tamaño >70%).
-* ✅ **Seguridad:** Gestión de secretos vía `.env` y ejecución con usuarios no-root.
-* ✅ **Resiliencia:** Implementación de `Healthchecks` nativos y auto-curación.
-* ✅ **Redes Seguras:** Segregación de tráfico público vs. privado.
-
-## 🛠️ Cómo desplegar (Local)
+Cómo levantarlo
   1. Clonar el repositorio:
 
      <img width="643" height="67" alt="image" src="https://github.com/user-attachments/assets/753135d8-412a-4551-b7d4-603161773c54" />
@@ -44,11 +37,8 @@ Secretos: se leen de un archivo .env que no se sube al repositorio.
 
 
 
-
-
-## 🤖 CI/CD Automatizado
-
+CI/CD
 Con cada push a main, GitHub Actions construye la imagen del backend y la publica en Docker Hub con las etiquetas latest y el identificador del commit.
 
 ---
-*Proyecto realizado como parte del Portfolio de Ingeniería DevOps de Aliexer.R.Rosabal.*
+*Proyecto de portfolio de Aliexer R. Rosabal.*
