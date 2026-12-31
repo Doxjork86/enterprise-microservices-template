@@ -5,11 +5,16 @@ Laboratorio de una aplicación web en tres capas con Docker Compose.
 usuario -> Nginx (puerto 8080) -> backend Flask + Gunicorn (8000) -> PostgreSQL
 
 Qué incluye
-Nginx: único servicio con un puerto publicado. Sirve la página estática y reenvía /api/ al backend. Sistema de archivos en solo lectura, con tmpfs para lo temporal.
-Backend (Python, Flask, Gunicorn): /api/status consulta la versión de PostgreSQL. Imagen multi-stage, se ejecuta con un usuario sin privilegios y tiene límites de CPU y memoria.
-PostgreSQL 15: en la red interna, con volumen para conservar los datos.
-Chequeos de salud: en el backend (/health) y en la base (pg_isready). El backend espera a que la base esté sana antes de arrancar.
-Secretos: se leen de un archivo .env que no se sube al repositorio.
+
+* Nginx: único servicio con un puerto publicado. Sirve la página estática y reenvía /api/ al backend. Sistema de archivos en solo lectura, con tmpfs para lo temporal.
+
+* Backend (Python, Flask, Gunicorn): /api/status consulta la versión de PostgreSQL. Imagen multi-stage, se ejecuta con un usuario sin privilegios y tiene límites de CPU y memoria.
+
+* PostgreSQL 15: en la red interna, con volumen para conservar los datos.
+
+* Chequeos de salud: en el backend (/health) y en la base (pg_isready). El backend espera a que la base esté sana antes de arrancar.
+
+* Secretos: se leen de un archivo .env que no se sube al repositorio.
 
 Cómo levantarlo
   1. Clonar el repositorio:
@@ -38,6 +43,7 @@ Cómo levantarlo
 
 
 CI/CD
+
 Con cada push a main, GitHub Actions construye la imagen del backend y la publica en Docker Hub con las etiquetas latest y el identificador del commit.
 
 ---
